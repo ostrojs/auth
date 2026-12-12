@@ -1,6 +1,6 @@
 {
     "name": "@ostro/auth",
-    "version": "2.0.0-alpha.8",
+    "version": "2.0.0",
     "description": "Authentication module for OstroJS",
     "main": "authManager.js",
     "types": ".typed/authManager.d.ts",
@@ -22,8 +22,8 @@
         "lint:check": "tsc --noEmit"
     },
     "dependencies": {
-        "@ostro/contracts": "^2.0.0-alpha.6",
-        "@ostro/support": "^2.0.0-alpha.4",
+        "@ostro/contracts": "^2.0.0",
+        "@ostro/support": "^2.0.0",
         "uid-safe": "^2.1.5"
     },
     "engines": {
@@ -48,7 +48,7 @@
     },
     "homepage": "https://github.com/ostrojs/auth#readme",
     "devDependencies": {
-        "@ostro/builder": "^2.0.0-alpha.5",
+        "@ostro/builder": "^2.0.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^22.0.0",
         "jest": "^30.5.2",
