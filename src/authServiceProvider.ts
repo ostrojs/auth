@@ -1,5 +1,6 @@
 import ServiceProvider from '@ostro/support/serviceProvider';
 import AuthManager from './authManager';
+import Gate from './access/gate';
 import { call_user_func } from '@ostro/support/function';
 
 /**
@@ -13,6 +14,22 @@ class AuthServiceProvider extends ServiceProvider {
      */
     public register(): void {
         this.registerAuthenticator();
+        this.registerAccessGate();
+    }
+
+    /**
+     * Register the authorization gate singleton.
+     */
+    public registerAccessGate(): void {
+        this.$app.singleton('gate', function ($app: any) {
+            return new Gate($app, async () => {
+                const auth = $app['auth'];
+                if (auth && typeof auth.guard === 'function') {
+                    return await auth.guard().user();
+                }
+                return null;
+            });
+        });
     }
 
     /**
